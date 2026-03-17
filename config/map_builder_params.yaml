@@ -1,0 +1,35 @@
+up_scan_map_builder:
+  ros__parameters:
+    # フレーム名
+    map_frame: map
+    base_frame: base_link
+
+    # トピック名
+    scan_topic: /up_scan
+    map_topic: /map_up
+
+    # 地図解像度 [m/cell]
+    resolution: 0.05
+
+    # 初期地図サイズ [m]（中心が原点の正方形）
+    map_size_m: 20.0
+
+    # 動的拡張時の余白 [m]（問題3）
+    expand_margin_m: 2.5
+
+    # LiDAR の有効距離 [m]（問題4）
+    # inf ビームはこの値に置換される
+    min_laser_range: 0.1
+    max_laser_range: 20.0
+
+    # 投票フィルタパラメータ（問題2）
+    # karto_sdk の SetMinPassThrough / SetOccupancyThreshold と対応
+    min_pass_through: 2
+    occupancy_threshold: 0.1
+
+    # 地図パブリッシュ間隔 [秒]
+    map_update_interval: 5.0
+
+    # TF 時刻許容差 [秒]（問題5）
+    # スキャンの stamp に対してこの範囲内の TF を受け付ける
+    tf_tolerance: 0.1
